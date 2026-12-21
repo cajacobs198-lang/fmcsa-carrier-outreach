@@ -1,0 +1,5 @@
+first_name,last_name,full_name,likely_owner,company,dba,email,email_type,phone,city,state,zip,trucks,trailers,drivers,for_hire,hauls_refrigerated,hauls_produce,dot_number,record_updated,other_dot_numbers,review
+Pat,Sample,Pat Sample Jr,Y,SAMPLE FAMILY TRUCKING LLC,,pat@example.com,company,(555) 555-0101,Miami,FL,00000,12,15,14,Y,Y,Y,0000001,2026-11-01,,
+Lee,Placeholder,Lee Placeholder,,NORTH EXAMPLE COLD FREIGHT INC,,lee@example.org,company,(555) 555-0102,Chicago,IL,00000,18,24,20,Y,Y,,0000002,2026-11-01,,
+Demo,Inc,Demo Reefer Inc,,DEMO REEFER INC,,,,(555) 555-0104,Dallas,TX,00000,16,16,17,Y,Y,Y,0000004,2026-11-01,,check name; no email
+Sam,Demo,Sam Demo,,EXAMPLE PRODUCE LINES INC,,filings@example.net,company,(555) 555-0103,Fresno,CA,00000,10,11,10,Y,Y,Y,0000003,2026-11-01,,"email used by 25 carriers, may be an agent"

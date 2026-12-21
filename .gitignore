@@ -1,0 +1,4 @@
+# Real contact data never belongs in this repo
+*.csv
+!examples/sample_output.csv
+__pycache__/
