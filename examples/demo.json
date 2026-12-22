@@ -1,0 +1,5 @@
+[
+  {"dot_number":"demo-1","legal_name":"Vale Freight","company_officer_1":"Jamie Vale","email_address":"jamie@example.com","phy_state":"FL","truck_units":"14","crgo_coldfood":"X","add_date":"20261215"},
+  {"dot_number":"demo-2","legal_name":"Demo Transport","company_officer_1":"Alex Reed","email_address":"alex@example.org","phy_state":"GA","truck_units":"16","crgo_coldfood":"X","mcs150_date":"20261201"},
+  {"dot_number":"demo-3","legal_name":"Sample Fleet","company_officer_1":"J Taylor","phy_state":"NY","truck_units":"12","crgo_coldfood":"X","add_date":"20261201"}
+]

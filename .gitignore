@@ -2,3 +2,4 @@
 *.csv
 !examples/sample_output.csv
 __pycache__/
+*.snapshot.json

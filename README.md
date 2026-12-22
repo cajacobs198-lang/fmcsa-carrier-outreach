@@ -2,6 +2,23 @@
 
 Turns the US government's public trucking registry into a ranked list of the people to contact.
 
+## Try three fictional carriers offline
+
+```sh
+python3 build_list.py --demo --explain --snapshot-dir history --out demo.csv
+python3 build_list.py --demo --since history/*.snapshot.json --out delta.csv
+```
+
+Start with an empty history folder. The first run ranks an apparent owner, an ordinary contact and a record for review. The second run finds zero changes. An empty selection leaves existing files untouched, so choose a fresh output path each run.
+
+For live comparisons, use the same cargo, location, fleet size and date windows on both runs. Save the first run with `--snapshot-dir history`. On the next run, pass the exact previous file with `--since` and save another snapshot. The tool fetches the complete matching cohort and exports only contacts linked to new or changed fleets. It reports departures separately. A departure can mean a filter stopped matching.
+
+Snapshot files store DOT numbers, fleet counts, dates, state and cargo flags. Contact-only changes do not trigger an export. The ranking reason column is optional so existing CRM imports retain their original headers.
+
+## Why the first query missed 109 carriers
+
+The initial produce-hauler query required a recent update. It returned 18 records. New carriers can have a registration date and no update, so a comparison against the update field silently dropped them. Accepting either date brought the result to 127. Those 109 additional matches still need qualification. The CLI now reports missing updates, and the [filter regression](tests/test_contacts.py) checks both dates.
+
 Every carrier with a USDOT number is in FMCSA's [Company Census File](https://data.transportation.gov/d/az4n-8mr2): about 4.5 million records, updated daily. This tool finds the carriers that fit a target, cleans up their contact details, picks out likely owners, and flags anything a person should check before writing to them.
 
 ```bash
@@ -68,6 +85,6 @@ A USDOT number is not the same as authority to haul for hire. That is published 
 python3 -m unittest discover -s tests -t .
 ```
 
-19 tests cover name parsing, owner matching, duplicates, the filter and incomplete downloads. They use invented data and make no network calls.
+Tests cover name parsing, owner matching, duplicates, the filter and incomplete downloads. They use invented data and make no network calls.
 
 Built with Claude Code. Data: FMCSA, US Department of Transportation. This project is not affiliated with either.
