@@ -10,7 +10,7 @@ MAX_CARRIERS_PER_EMAIL = 3
 
 FIELDS = """dot_number legal_name dba_name company_officer_1 company_officer_2
 phone cell_phone email_address phy_city phy_state phy_zip truck_units owntrail
-trmtrail trptrail total_drivers classdef crgo_coldfood crgo_produce crgo_meat
+trmtrail trptrail total_drivers classdef crgo_coldfood crgo_produce crgo_meat crgo_genfreight crgo_beverages
 add_date mcs150_date""".split()
 
 # Cargo checkboxes from the carrier's registration, as shown on SAFER.
