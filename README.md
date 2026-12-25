@@ -1,6 +1,12 @@
 # FMCSA Carrier Outreach
 
-Turns the US government's public trucking registry into a ranked list of the people to contact.
+**My first search for new produce haulers found 18 carriers. A change to one filter brought the count to 127.**
+
+I had required a recent update date. Most new carriers had a registration date but no update yet, so the search excluded the very companies I wanted to reach. The [filter](fmcsa.py#L54-L60) now accepts either date for freshness. [Regression tests](tests/test_contacts.py#L88-L103) check the query and catch incomplete downloads.
+
+The extra 109 records are potential prospects that still need qualification. This tool turns the public US trucking registry into a ranked CSV, highlights likely owners and flags shared email addresses for review.
+
+[Inspect a fictional output file](examples/sample_output.csv) · [See a separate refrigerated-fleet example](#results)
 
 ## Try three fictional carriers offline
 
@@ -15,9 +21,7 @@ For live comparisons, use the same cargo, location, fleet size and date windows 
 
 Snapshot files store DOT numbers, fleet counts, dates, state and cargo flags. Contact-only changes do not trigger an export. The ranking reason column is optional so existing CRM imports retain their original headers.
 
-## Why the first query missed 109 carriers
-
-The initial produce-hauler query required a recent update. It returned 18 records. New carriers can have a registration date and no update, so a comparison against the update field silently dropped them. Accepting either date brought the result to 127. Those 109 additional matches still need qualification. The CLI now reports missing updates, and the [filter regression](tests/test_contacts.py) checks both dates.
+## Query the public registry
 
 Every carrier with a USDOT number is in FMCSA's [Company Census File](https://data.transportation.gov/d/az4n-8mr2): about 4.5 million records, updated daily. This tool finds the carriers that fit a target, cleans up their contact details, picks out likely owners, and flags anything a person should check before writing to them.
 
@@ -25,7 +29,7 @@ Every carrier with a USDOT number is in FMCSA's [Company Census File](https://da
 python3 build_list.py --cargo refrigerated --min-trucks 10 --max-trucks 20
 ```
 
-It takes a few seconds and needs only Python 3.10+. There is nothing to install, no API key, and no 2 GB download, because the filter runs on FMCSA's server.
+The query needs only Python 3.10 or newer. The filter runs on FMCSA’s server, so you can start without an API key or a full census download.
 
 ## Results
 
@@ -68,7 +72,7 @@ A USDOT number is not the same as authority to haul for hire. That is published 
 
 ## What the data taught me
 
-- **New carriers often have no "last updated" date.** Of about 11,200 active records added since November 19, 2026, only about 1,450 had one. My first freshness filter treated the rest as out of date, and found 18 new produce haulers instead of 127. The filter now accepts a recent registration date too, and a test covers it.
+- **New carriers often have no "last updated" date.** Of about 11,200 active records added since November 19, 2026, only about 1,450 had one.
 - **Checkboxes miss people.** 424 active carriers typed "potatoes" under other cargo without ticking the fresh produce box. Reading the free text is the next improvement.
 - **There is no refrigerated truck count.** FMCSA records total trucks and whether a carrier hauls refrigerated food, so a match may own only a few refrigerated trucks.
 
